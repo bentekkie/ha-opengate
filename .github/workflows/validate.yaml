@@ -29,7 +29,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
-      - run: uv venv
+      - run: uv venv --allow-existing
       - run: uv pip install pytest pytest-asyncio ruff aiohttp voluptuous pyyaml pyopengate==0.1.0
       - run: uv run --no-sync ruff check custom_components tests
       - run: PYTHONPATH=tests uv run --no-sync pytest -v

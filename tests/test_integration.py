@@ -185,6 +185,7 @@ def _install_ha_stubs() -> None:
     cv_mod = make_mod("homeassistant.helpers.config_validation")
     cv_mod.string = str
     cv_mod.boolean = bool
+    cv_mod.config_entry_only_config_schema = lambda domain: (lambda cfg: cfg)
 
     dr_mod = make_mod("homeassistant.helpers.device_registry")
     dr_mod.DeviceInfo = dict

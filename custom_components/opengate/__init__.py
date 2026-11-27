@@ -5,6 +5,7 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 from pyopengate import OpenGateClient
@@ -12,6 +13,8 @@ from pyopengate import OpenGateClient
 from .const import CONF_UQID, DOMAIN
 from .coordinator import OpenGateCoordinator
 from .services import async_register_services, async_unregister_services
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
