@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to OpenGate",
+        "description": "Choose how to sign in to your OpenGate account.",
+        "menu_options": {
+          "sms_phone": "Sign in with SMS verification code",
+          "uqid": "Sign in with an existing uqid token"
+        }
+      },
+      "sms_phone": {
+        "title": "OpenGate Phone Number",
+        "description": "Enter your country calling code and phone number to receive a one-time SMS verification code from OpenGate.",
+        "data": {
+          "ext": "Country calling code (without +)",
+          "phone": "Phone number"
+        }
+      },
+      "sms_verify": {
+        "title": "Verify SMS Code",
+        "description": "Enter the SMS verification code sent to {phone}.",
+        "data": {
+          "sms_code": "SMS verification code"
+        }
+      },
+      "uqid": {
+        "title": "OpenGate Token",
+        "description": "Enter your existing OpenGate uqid authentication token.",
+        "data": {
+          "uqid": "OpenGate uqid token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate OpenGate",
+        "description": "Your OpenGate session has expired. Choose how to sign in again.",
+        "menu_options": {
+          "sms_phone": "Sign in with SMS verification code",
+          "uqid": "Sign in with an existing uqid token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the OpenGate API.",
+      "invalid_auth": "Invalid or expired OpenGate uqid token.",
+      "invalid_ext": "Country calling code must contain digits only (for example, 972).",
+      "invalid_phone": "Enter a valid phone number with at least 9 digits.",
+      "invalid_sms_code": "The SMS verification code is invalid or expired.",
+      "unknown": "Unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This OpenGate account is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "OpenGate Options",
+        "description": "Configure polling and gate opening behavior.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "send_gate_location": "Send gate coordinates when distance limit is enabled",
+          "poll_call_history": "Poll recent call history for managed gates"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "subscription_days_remaining": {
+        "name": "Subscription days remaining"
+      }
+    },
+    "binary_sensor": {
+      "subscription_active": {
+        "name": "Subscription active"
+      }
+    }
+  }
+}

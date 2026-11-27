@@ -1,0 +1,37 @@
+{
+  "entity": {
+    "sensor": {
+      "subscription_days_remaining": {
+        "default": "mdi:calendar-clock"
+      }
+    },
+    "binary_sensor": {
+      "subscription_active": {
+        "default": "mdi:check-decagram",
+        "state": {
+          "off": "mdi:alert-decagram"
+        }
+      }
+    }
+  },
+  "services": {
+    "open_gate": {
+      "service": "mdi:gate-open"
+    },
+    "open_parking_lot": {
+      "service": "mdi:boom-gate-up"
+    },
+    "refresh_cache": {
+      "service": "mdi:refresh"
+    },
+    "get_call_history": {
+      "service": "mdi:history"
+    },
+    "add_authorized_customer": {
+      "service": "mdi:account-plus"
+    },
+    "remove_authorized_customer": {
+      "service": "mdi:account-remove"
+    }
+  }
+}

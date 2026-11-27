@@ -1,0 +1,19 @@
+{
+  "domain": "opengate",
+  "name": "OpenGate",
+  "categories": [
+    "blinds_curtains"
+  ],
+  "codeowners": [
+    "@bentekkie"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/bentekkie/ha-opengate",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/bentekkie/ha-opengate/issues",
+  "requirements": [
+    "pyopengate==0.1.0"
+  ],
+  "version": "0.1.0"
+}

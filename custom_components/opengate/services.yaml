@@ -1,0 +1,188 @@
+open_gate:
+  name: Open gate
+  description: Trigger an OpenGate gate by its gate ID via /gates/callNow.
+  fields:
+    config_entry_id:
+      name: OpenGate account
+      description: Optional config entry ID when multiple OpenGate accounts are configured.
+      selector:
+        config_entry:
+          integration: opengate
+    gate_id:
+      name: Gate ID
+      description: The OpenGate gate _id (found in the button entity's gate_id attribute).
+      required: true
+      example: "5f8c1e2a9b4d3e0012345678"
+      selector:
+        text:
+    call_type:
+      name: Call type
+      description: Optional call type passed to OpenGate (defaults to manualCall).
+      default: manualCall
+      selector:
+        text:
+    latitude:
+      name: Latitude
+      description: Optional latitude coordinate sent as userLocation.
+      selector:
+        number:
+          min: -90
+          max: 90
+          step: any
+          mode: box
+    longitude:
+      name: Longitude
+      description: Optional longitude coordinate sent as userLocation.
+      selector:
+        number:
+          min: -180
+          max: 180
+          step: any
+          mode: box
+
+open_parking_lot:
+  name: Open parking lot barrier
+  description: Trigger a nearby OpenGate parking lot barrier using coordinates (defaults to Home Assistant home coordinates).
+  fields:
+    config_entry_id:
+      name: OpenGate account
+      description: Optional config entry ID when multiple OpenGate accounts are configured.
+      selector:
+        config_entry:
+          integration: opengate
+    latitude:
+      name: Latitude
+      description: Latitude coordinate of the parking lot barrier.
+      selector:
+        number:
+          min: -90
+          max: 90
+          step: any
+          mode: box
+    longitude:
+      name: Longitude
+      description: Longitude coordinate of the parking lot barrier.
+      selector:
+        number:
+          min: -180
+          max: 180
+          step: any
+          mode: box
+
+refresh_cache:
+  name: Refresh address cache
+  description: Reset the OpenGate server-side address cache and immediately refresh entities.
+  fields:
+    config_entry_id:
+      name: OpenGate account
+      description: Optional config entry ID when multiple OpenGate accounts are configured.
+      selector:
+        config_entry:
+          integration: opengate
+
+get_call_history:
+  name: Get gate call history
+  description: Fetch recent call history for a gate (requires address manager permissions).
+  fields:
+    config_entry_id:
+      name: OpenGate account
+      description: Optional config entry ID when multiple OpenGate accounts are configured.
+      selector:
+        config_entry:
+          integration: opengate
+    gate_phone:
+      name: Gate phone
+      description: Phone number of the gate.
+      required: true
+      selector:
+        text:
+    address_id:
+      name: Address ID
+      description: The OpenGate address _id containing the gate.
+      required: true
+      selector:
+        text:
+
+add_authorized_customer:
+  name: Add authorized customer
+  description: Authorize a phone number to open a gate (requires address manager permissions).
+  fields:
+    config_entry_id:
+      name: OpenGate account
+      description: Optional config entry ID when multiple OpenGate accounts are configured.
+      selector:
+        config_entry:
+          integration: opengate
+    address_id:
+      name: Address ID
+      description: The OpenGate address _id.
+      required: true
+      selector:
+        text:
+    phone:
+      name: Customer phone
+      description: Phone number to authorize.
+      required: true
+      selector:
+        text:
+    gate_phone:
+      name: Gate phone
+      description: Gate phone number to grant access to.
+      required: true
+      selector:
+        text:
+    nickname:
+      name: Nickname
+      description: Display name for the authorized customer.
+      selector:
+        text:
+    car_id:
+      name: Car ID / license plate
+      description: Optional vehicle license plate or identifier.
+      selector:
+        text:
+    start_date:
+      name: Start date
+      description: Optional ISO-8601 start date for temporary access.
+      selector:
+        text:
+    end_date:
+      name: End date
+      description: Optional ISO-8601 end date for temporary access.
+      selector:
+        text:
+    is_free_entrance:
+      name: Free entrance
+      description: Whether entrance is free for this authorized customer.
+      default: false
+      selector:
+        boolean:
+
+remove_authorized_customer:
+  name: Remove authorized customer
+  description: Revoke a phone number's access to a gate (requires address manager permissions).
+  fields:
+    config_entry_id:
+      name: OpenGate account
+      description: Optional config entry ID when multiple OpenGate accounts are configured.
+      selector:
+        config_entry:
+          integration: opengate
+    address_id:
+      name: Address ID
+      description: The OpenGate address _id.
+      required: true
+      selector:
+        text:
+    phone:
+      name: Customer phone
+      description: Phone number to remove.
+      required: true
+      selector:
+        text:
+    gate_phone:
+      name: Gate phone
+      description: Gate phone number to revoke access from.
+      required: true
+      selector:
+        text:
